@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 void main() {
   runApp(const MyApp());
@@ -14,6 +15,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: .fromSeed(seedColor: const Color(0xFFFFDAA1)),
+        textTheme: GoogleFonts.mochiyPopOneTextTheme(),
       ),
       home: const MyHomePage(title: 'Yume Ramen'),
     );
@@ -30,7 +32,9 @@ class MyHomePage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        title: Text(title),
+        title: Text(
+          title,
+          style: const TextStyle(color: Color(0xFFB02A29))),
       ),
       body: Container(
         width: double.infinity,
