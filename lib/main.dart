@@ -31,17 +31,20 @@ class MyHomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        centerTitle: false,
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         title: Text(
           title,
-          style: const TextStyle(color: Color(0xFFB02A29))),
+          style: const TextStyle(color: Color(0xFFB02A29)),
+          textAlign: TextAlign.start,
+          ),
       ),
       body: Container(
         width: double.infinity,
         height: double.infinity,
         decoration: const BoxDecoration(
           image: DecorationImage(
-            image: AssetImage('assets/Background.png'),
+            image: AssetImage('assets/Background-v2.png'),
             fit: BoxFit.cover)
         ),
       )
