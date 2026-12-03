@@ -14,7 +14,6 @@ class MyApp extends StatelessWidget {
       title: 'Yume Ramen App',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: .fromSeed(seedColor: const Color(0xFFFFDAA1)),
         textTheme: GoogleFonts.mochiyPopOneTextTheme(),
       ),
       home: const MyHomePage(title: 'Yume Ramen'),
@@ -32,7 +31,7 @@ class MyHomePage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         centerTitle: false,
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+        backgroundColor: const Color(0xFFFFDAA1),
         title: Text(
           title,
           style: const TextStyle(color: Color(0xFFB02A29)),
