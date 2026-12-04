@@ -37,6 +37,15 @@ class MyHomePage extends StatelessWidget {
           style: const TextStyle(color: Color(0xFFB02A29), fontSize: 23),
           textAlign: TextAlign.start,
           ),
+      actions: [
+        IconButton(
+            onPressed: () {}, icon: Image.asset(
+            'assets/shopping-cart.png',
+            width: 25,
+            height: 25,
+          ),
+        ),
+      ],
       ),
       body: Container(
         width: double.infinity,
