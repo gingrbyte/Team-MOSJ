@@ -59,7 +59,7 @@ class MyHomePage extends StatelessWidget {
           ),
         ),
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.only(top: 30, left: 20, right: 20, bottom: 30),
           child: Column(
             children: [
               SizedBox(
