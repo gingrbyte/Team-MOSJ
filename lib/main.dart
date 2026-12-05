@@ -9,16 +9,22 @@ class Dish {
   final String name;
   final String description;
   final double price;
+  final String image;
   final bool spicy;
 
-  const Dish(this.name, this.description, this.price, {this.spicy = false});
+  const Dish(
+      this.name,
+      this.description,
+      this.price,
+      this.image,
+      {this.spicy = false});
 }
 
 const dishes = [
-  Dish('Shoyu', 'Heldere sojabouillon', 13.50),
-  Dish('Tonkotsu', 'Romige varkensbouillon', 14.50),
-  Dish('Spicy Miso', 'Pittige misobouillon', 14.00, spicy: true),
-  Dish('Veggie', 'Groentebouillon, vegetarisch', 13.00),
+  Dish('Shoyu', 'Heldere sojabouillon', 13.50, 'assets/shoyu-ramen.png'),
+  Dish('Tonkotsu', 'Romige varkensbouillon', 14.50, 'assets/tonkotsu-ramen.png'),
+  Dish('Spicy Miso', 'Pittige misobouillon', 14.00, 'assets/spicy-miso.png', spicy: true),
+  Dish('Veggie', 'Groentebouillon, vegetarisch', 13.00,  'assets/veggie-ramen.png'),
 ];
 
 class MyApp extends StatelessWidget {
@@ -111,8 +117,8 @@ class MyHomePage extends StatelessWidget {
                     itemCount: dishes.length,
                       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: 2,
-                        crossAxisSpacing: 12,
-                        mainAxisSpacing: 12,
+                        crossAxisSpacing: 13,
+                        mainAxisSpacing: 13,
                         childAspectRatio: 0.58,
                       ),
                     itemBuilder: (context, index) {
