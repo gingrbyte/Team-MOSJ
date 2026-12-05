@@ -14,6 +14,13 @@ class Dish {
   const Dish(this.name, this.description, this.price, {this.spicy = false});
 }
 
+const dishes = [
+  Dish('Shoyu', 'heldere sojabouillon', 13.50),
+  Dish('Tonkotsu', 'romige varkensbouillon', 14.50),
+  Dish('Spicy Miso', 'pittige misobouillon', 14.00, spicy: true),
+  Dish('Veggie', 'groentebouillon, vegetarisch', 13.00),
+];
+
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
