@@ -137,7 +137,20 @@ class MyHomePage extends StatelessWidget {
                             ),
                             borderRadius: BorderRadius.circular(10),
                           ),
-                          child: Center(child: Text(dish.name)),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              AspectRatio(aspectRatio: 1,
+                              child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(6),
+                                  child: Image.asset(
+                                  dish.image,
+                                  fit: BoxFit.cover
+                                )
+                              ),
+                              )
+                            ],
+                          ),
                         ),
                       );
                     },
