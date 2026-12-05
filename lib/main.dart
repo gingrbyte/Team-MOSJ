@@ -39,12 +39,11 @@ class MyHomePage extends StatelessWidget {
           ),
       actions: [
         IconButton(
-            onPressed: () {},
-            icon: Image.asset(
-            'assets/shopping-cart.png',
-            width: 26,
-            height: 26,
-          ),
+          onPressed: () {},
+          icon: const Icon(
+              Icons.shopping_bag_outlined,
+              size: 30,
+              color: Color(0xFFB02A29),),
         ),
         const SizedBox(width: 10),
       ],
