@@ -9,16 +9,22 @@ class Dish {
   final String name;
   final String description;
   final double price;
+  final String image;
   final bool spicy;
 
-  const Dish(this.name, this.description, this.price, {this.spicy = false});
+  const Dish(
+      this.name,
+      this.description,
+      this.price,
+      this.image,
+      {this.spicy = false});
 }
 
 const dishes = [
-  Dish('Shoyu', 'Heldere sojabouillon', 13.50),
-  Dish('Tonkotsu', 'Romige varkensbouillon', 14.50),
-  Dish('Spicy Miso', 'Pittige misobouillon', 14.00, spicy: true),
-  Dish('Veggie', 'Groentebouillon, vegetarisch', 13.00),
+  Dish('Shoyu', 'Heldere sojabouillon', 13.50, 'assets/shoyu-ramen.jpeg'),
+  Dish('Tonkotsu', 'Romige varkensbouillon', 14.50, 'assets/tonkotsu-ramen.jpeg'),
+  Dish('Spicy Miso', 'Pittige misobouillon', 14.00, 'assets/spicy-miso.jpeg', spicy: true),
+  Dish('Veggie', 'Groentebouillon, vegetarisch', 13.00,  'assets/veggie-ramen.jpeg'),
 ];
 
 class MyApp extends StatelessWidget {
