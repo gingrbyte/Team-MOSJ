@@ -140,15 +140,35 @@ class MyHomePage extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              AspectRatio(aspectRatio: 1,
-                              child: ClipRRect(
-                                  borderRadius: BorderRadius.circular(6),
-                                  child: Image.asset(
-                                  dish.image,
-                                  fit: BoxFit.cover
-                                )
+                              AspectRatio(
+                                aspectRatio: 1,
+                                child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(6),
+                                    child: Image.asset(
+                                    dish.image,
+                                    fit: BoxFit.cover
+                                  ),
+                                ),
                               ),
-                              )
+                              const SizedBox(height: 8),
+                              Text(
+                                dish.name,
+                                style: const TextStyle(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.bold,
+                                  color: Color(0xFF702D26),
+                                ),
+                              ),
+                              const SizedBox(height: 10),
+                              Text(
+                                dish.description,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  fontSize: 9,
+                                  color: Color(0xFF6B2D16),
+                                ),
+                              ),
                             ],
                           ),
                         ),
