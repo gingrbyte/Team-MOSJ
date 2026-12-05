@@ -18,6 +18,8 @@ class Dish {
       this.price,
       this.image,
       {this.spicy = false});
+
+  String get formattedPrice => '€ ${price.toStringAsFixed(2).replaceAll('.', ',')}';
 }
 
 const dishes = [
@@ -137,7 +139,65 @@ class MyHomePage extends StatelessWidget {
                             ),
                             borderRadius: BorderRadius.circular(10),
                           ),
-                          child: Center(child: Text(dish.name)),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              // Dish image //
+                              AspectRatio(
+                                aspectRatio: 1,
+                                child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(6),
+                                    child: Image.asset(
+                                    dish.image,
+                                    fit: BoxFit.cover
+                                  ),
+                                ),
+                              ),
+                              // Dish name //
+                              const SizedBox(height: 8),
+                              Text(
+                                dish.name,
+                                style: const TextStyle(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.bold,
+                                  color: Color(0xFF702D26),
+                                ),
+                              ),
+                              // Dish description //
+                              const SizedBox(height: 10),
+                              Text(
+                                dish.description,
+                                maxLines: 2,
+                                style: const TextStyle(
+                                  fontSize: 9,
+                                  color: Color(0xFF6B2D16),
+                                ),
+                              ),
+                              // "Aanpassen" text //
+                              const Spacer(),
+                              Text(
+                                'Aanpassen mogelijk',
+                                style: TextStyle(
+                                  fontSize: 9.5,
+                                  fontStyle: FontStyle.italic,
+                                  color: Colors.grey,
+                                ),
+                              ),
+                              // Price //
+                              const SizedBox(height: 4),
+                              Align(
+                                alignment: Alignment.centerRight,
+                                child: Text(
+                                  dish.formattedPrice,
+                                  style: const TextStyle(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.bold,
+                                    color: Color(0xFFB02A29),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       );
                     },
