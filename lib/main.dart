@@ -5,6 +5,22 @@ void main() {
   runApp(const MyApp());
 }
 
+class Dish {
+  final String name;
+  final String description;
+  final double price;
+  final bool spicy;
+
+  const Dish(this.name, this.description, this.price, {this.spicy = false});
+}
+
+const dishes = [
+  Dish('Shoyu', 'Heldere sojabouillon', 13.50),
+  Dish('Tonkotsu', 'Romige varkensbouillon', 14.50),
+  Dish('Spicy Miso', 'Pittige misobouillon', 14.00, spicy: true),
+  Dish('Veggie', 'Groentebouillon, vegetarisch', 13.00),
+];
+
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
@@ -89,6 +105,38 @@ class MyHomePage extends StatelessWidget {
                 ),
               ),
               // Add more widgets below here
+              const SizedBox(height: 16),
+              Expanded(
+                  child: GridView.builder(
+                    itemCount: dishes.length,
+                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 2,
+                        crossAxisSpacing: 12,
+                        mainAxisSpacing: 12,
+                        childAspectRatio: 0.58,
+                      ),
+                    itemBuilder: (context, index) {
+                      final dish = dishes[index];
+                      return GestureDetector(
+                        onTap: () {
+                          print('Tapped ${dish.name}');
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFFFDAA1),
+                            border: Border.all(
+                              color: const Color(0xFFB02A29),
+                              width: 1.5,
+                            ),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Center(child: Text(dish.name)),
+                        ),
+                      );
+                    },
+                  )
+              )
             ],
           ),
         ),
