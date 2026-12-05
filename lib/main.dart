@@ -5,6 +5,15 @@ void main() {
   runApp(const MyApp());
 }
 
+class Dish {
+  final String name;
+  final String description;
+  final double price;
+  final bool spicy;
+
+  const Dish(this.name, this.description, this.price, {this.spicy = false});
+}
+
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
