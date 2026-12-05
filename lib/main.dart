@@ -39,12 +39,14 @@ class MyHomePage extends StatelessWidget {
           ),
       actions: [
         IconButton(
-            onPressed: () {}, icon: Image.asset(
+            onPressed: () {},
+            icon: Image.asset(
             'assets/shopping-cart.png',
-            width: 25,
-            height: 25,
+            width: 26,
+            height: 26,
           ),
         ),
+        const SizedBox(width: 10),
       ],
       ),
       body: Container(
@@ -53,9 +55,45 @@ class MyHomePage extends StatelessWidget {
         decoration: const BoxDecoration(
           image: DecorationImage(
             image: AssetImage('assets/Background-v2.png'),
-            fit: BoxFit.cover)
+            fit: BoxFit.cover,
+          ),
         ),
-      )
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            children: [
+              SizedBox(
+                width: double.infinity,
+                height: 56,
+                child: ElevatedButton(
+                  onPressed: () {
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFF266970),
+                    foregroundColor: Colors.white,
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                  child: const Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        'Bestel opnieuw',
+                        style: TextStyle(fontSize: 18),
+                      ),
+                      SizedBox(width: 10),
+                      Icon(Icons.replay, size: 22),
+                    ],
+                  ),
+                ),
+              ),
+              // Add more widgets below here
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
