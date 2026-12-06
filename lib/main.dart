@@ -11,23 +11,49 @@ class Dish {
   final String description;
   final double price;
   final String image;
+  final String longDescription;
   final bool spicy;
 
   const Dish(
       this.name,
       this.description,
       this.price,
-      this.image,
-      {this.spicy = false});
+      this.image, {
+        required this.longDescription,
+        this.spicy = false
+      });
 
   String get formattedPrice => '€ ${price.toStringAsFixed(2).replaceAll('.', ',')}';
 }
 
 const dishes = [
-  Dish('Shoyu', 'Heldere sojabouillon', 14.50, 'assets/shoyu-ramen.png'),
-  Dish('Tonkotsu', 'Romige varkensbouillon', 15.50, 'assets/tonkotsu-ramen.png'),
-  Dish('Spicy Miso', 'Pittige misobouillon', 16.00, 'assets/spicy-miso.png', spicy: true),
-  Dish('Veggie', 'Groentebouillon, vegetarisch', 16.00,  'assets/veggie-ramen.png'),
+  Dish(
+      'Shoyu',
+      'Heldere sojabouillon',
+      14.50,
+      'assets/shoyu-ramen.png',
+      longDescription: 'Een heldere, hartige bouillon op basis van Japanse sojasaus. Met noedels, chashu (geroosterd varkensvlees), bamboescheuten, lente-ui en een half ei.'
+  ),
+  Dish(
+      'Tonkotsu',
+      'Romige varkensbouillon',
+      15.50,
+      'assets/tonkotsu-ramen.png',
+      longDescription: 'Een romige, witte bouillon van varkensbotten. Met dunne noedels, chashu (geroosterd varkensvlees), lente-ui en een half ei.'
+  ),
+  Dish(
+      'Spicy Miso',
+      'Pittige misobouillon',
+      16.00, 'assets/spicy-miso.png',
+      longDescription: 'Een rijke, pittige misobouillon met chili-olie. Met noedels, chashu, mais, taugé, lente-ui en een half ei.',
+      spicy: true),
+  Dish(
+      'Veggie',
+      'Groentebouillon, vegetarisch',
+      16.00,
+      'assets/veggie-ramen.png',
+      longDescription: 'Een smaakvolle, volledig plantaardige groentebouillon. Met noedels, gemarineerde tofu, shiitake, paksoi, mais en lente-ui.'
+  ),
 ];
 
 class MyApp extends StatelessWidget {

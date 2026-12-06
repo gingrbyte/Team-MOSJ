@@ -82,6 +82,15 @@ class DishScreen extends StatelessWidget {
                     color: Color(0xFFB02A29),
                   ),
                 ),
+                const SizedBox(height: 16),
+                Text(
+                  dish.longDescription,
+                  style: const TextStyle(
+                    fontSize: 14,
+                    color: Color(0xFF6B2D16),
+                    height: 1.5,
+                  ),
+                ),
               ],
             ),
           ),
