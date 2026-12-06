@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'screens/dish_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -23,10 +24,10 @@ class Dish {
 }
 
 const dishes = [
-  Dish('Shoyu', 'Heldere sojabouillon', 13.50, 'assets/shoyu-ramen.png'),
-  Dish('Tonkotsu', 'Romige varkensbouillon', 14.50, 'assets/tonkotsu-ramen.png'),
-  Dish('Spicy Miso', 'Pittige misobouillon', 14.00, 'assets/spicy-miso.png', spicy: true),
-  Dish('Veggie', 'Groentebouillon, vegetarisch', 13.00,  'assets/veggie-ramen.png'),
+  Dish('Shoyu', 'Heldere sojabouillon', 14.50, 'assets/shoyu-ramen.png'),
+  Dish('Tonkotsu', 'Romige varkensbouillon', 15.50, 'assets/tonkotsu-ramen.png'),
+  Dish('Spicy Miso', 'Pittige misobouillon', 16.00, 'assets/spicy-miso.png', spicy: true),
+  Dish('Veggie', 'Groentebouillon, vegetarisch', 16.00,  'assets/veggie-ramen.png'),
 ];
 
 class MyApp extends StatelessWidget {
@@ -112,8 +113,8 @@ class MyHomePage extends StatelessWidget {
                   ),
                 ),
               ),
-              // Add more widgets below here
-              const SizedBox(height: 16),
+              // The menu widgets
+              const SizedBox(height: 27),
               Expanded(
                   child: GridView.builder(
                     itemCount: dishes.length,
@@ -127,7 +128,12 @@ class MyHomePage extends StatelessWidget {
                       final dish = dishes[index];
                       return GestureDetector(
                         onTap: () {
-                          print('Tapped ${dish.name}');
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => DishScreen(dish: dish),
+                            ),
+                          );
                         },
                         child: Container(
                           padding: const EdgeInsets.all(12),
@@ -201,8 +207,8 @@ class MyHomePage extends StatelessWidget {
                         ),
                       );
                     },
-                  )
-              )
+                  ),
+              ),
             ],
           ),
         ),
