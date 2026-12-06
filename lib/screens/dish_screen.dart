@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../main.dart';
 
 class DishScreen extends StatelessWidget {
@@ -16,7 +17,9 @@ class DishScreen extends StatelessWidget {
         title: const Text('Menu', style: TextStyle(fontSize: 18)),
         actions: [
           IconButton(
-            onPressed: () {},
+            onPressed: () {
+              // Later for the shopping cart
+            },
             icon: const Icon(
               Icons.shopping_bag_outlined,
               size: 30,
@@ -91,6 +94,7 @@ class DishScreen extends StatelessWidget {
                     height: 1.5,
                   ),
                 ),
+                const Spacer(),
               ],
             ),
           ),
