@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../main.dart';
 
 class DishScreen extends StatelessWidget {
@@ -16,7 +17,9 @@ class DishScreen extends StatelessWidget {
         title: const Text('Menu', style: TextStyle(fontSize: 18)),
         actions: [
           IconButton(
-            onPressed: () {},
+            onPressed: () {
+              // Later for the shopping cart
+            },
             icon: const Icon(
               Icons.shopping_bag_outlined,
               size: 30,
@@ -42,6 +45,56 @@ class DishScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(10),
+                  child: Image.asset(
+                    dish.image,
+                    width: double.infinity,
+                    height: 240,
+                    fit: BoxFit.cover,
+                  ),
+                ),
+                const SizedBox(height: 30),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      dish.name,
+                      style: const TextStyle(
+                        fontSize: 25,
+                        fontWeight: FontWeight.bold,
+                        color: Color(0xFF6B2D16),
+                      ),
+                    ),
+                    Text(
+                      dish.formattedPrice,
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: Color(0xFFB02A29),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  dish.spicy ? 'Pittig' : 'Niet pittig',
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontStyle: FontStyle.italic,
+                    color: Color(0xFFB02A29),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  dish.longDescription,
+                  style: const TextStyle(
+                    fontSize: 14,
+                    color: Color(0xFF6B2D16),
+                    height: 1.5,
+                  ),
+                ),
+                const Spacer(),
               ],
             ),
           ),
