@@ -78,7 +78,7 @@ class DishScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  '${dish.spicy ? 'Pittig' : 'Niet pittig' } · ${dish.sort} ',
+                  '${dish.spicy ? 'Pittig' : 'Niet pittig'} · ${dish.sort} ',
                   style: const TextStyle(
                     fontSize: 14,
                     fontStyle: FontStyle.italic,

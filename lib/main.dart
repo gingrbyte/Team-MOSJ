@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:lottie/lottie.dart';
 
 import 'screens/dish_screen.dart';
 
@@ -167,7 +168,21 @@ class MyHomePage extends StatelessWidget {
                   itemBuilder: (context, index) {
                     final dish = dishes[index];
                     return GestureDetector(
-                      onTap: () {
+                      onTap: () async {
+                        showDialog(
+                          context: context,
+                          barrierDismissible: false,
+                          barrierColor: Color(0xFFFFDAA1),
+                          builder: (context) => Center(
+                            child: Lottie.asset(
+                              'assets/animations/ramen-noodles.json',
+                              width: 280
+                            ),
+                          ),
+                        );
+                        await Future.delayed(const Duration(milliseconds: 2800));
+                        if (!context.mounted) return;
+                        Navigator.pop(context);
                         Navigator.push(
                           context,
                           MaterialPageRoute(
