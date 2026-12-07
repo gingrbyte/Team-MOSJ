@@ -12,6 +12,7 @@ class Dish {
   final String description;
   final double price;
   final String image;
+  final String sort;
   final String longDescription;
   final bool spicy;
 
@@ -20,8 +21,9 @@ class Dish {
     this.description,
     this.price,
     this.image, {
-    required this.longDescription,
-    this.spicy = false,
+      required this.sort,
+      required this.longDescription,
+      this.spicy = false,
   });
 
   String get formattedPrice =>
@@ -34,6 +36,7 @@ const dishes = [
     'Heldere sojabouillon',
     14.50,
     'assets/shoyu-ramen.png',
+    sort: 'Varkensvlees',
     longDescription: 'Een heldere, hartige bouillon op basis van Japanse sojasaus. Met noedels, chashu (geroosterd varkensvlees), bamboescheuten, lente-ui en een half ei.',
   ),
   Dish(
@@ -41,6 +44,7 @@ const dishes = [
     'Romige varkensbouillon',
     15.50,
     'assets/tonkotsu-ramen.png',
+    sort: 'Varkensvlees',
     longDescription: 'Een romige, witte bouillon van varkensbotten. Met dunne noedels, chashu (geroosterd varkensvlees), lente-ui en een half ei.',
   ),
   Dish(
@@ -48,6 +52,7 @@ const dishes = [
     'Pittige misobouillon',
     16.00,
     'assets/spicy-miso.png',
+    sort: 'Groente',
     longDescription: 'Een rijke, pittige misobouillon met chili-olie. Met noedels, chashu, mais, taugé, lente-ui en een half ei.',
     spicy: true,
   ),
@@ -56,6 +61,7 @@ const dishes = [
     'Groentebouillon, vegetarisch',
     16.00,
     'assets/veggie-ramen.png',
+    sort: 'Groente',
     longDescription: 'Een smaakvolle, volledig plantaardige groentebouillon. Met noedels, gemarineerde tofu, shiitake, paksoi, mais en lente-ui.',
   ),
 ];
