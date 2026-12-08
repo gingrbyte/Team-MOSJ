@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:lottie/lottie.dart';
 
 import 'screens/dish_screen.dart';
+import 'screens/payment_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -101,6 +102,12 @@ class MyHomePage extends StatelessWidget {
           IconButton(
             onPressed: () {
               // Later for the shopping cart
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const PaymentScreen(),
+                ),
+              );              
             },
             icon: const Icon(
               Icons.shopping_bag_outlined,
